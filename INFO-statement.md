@@ -7,17 +7,11 @@ A simple print statement that will be displayed in the log as the `.arg` file is
 INFO <"message string">
 ```
 
+### Issues
+
+Many control characters will not show up correctly in the log, even if the character escape is valid. This includes newlines, carriage returns, tabs, etc.
+
 ### Character escapes
-
-The following character escapes are supported, however any control characters *(including tab)* will not display correctly in the log. Other (and all C escapes) may be supported, but they have not been checked yet.
-
-|Escape|Character|
-|:-|:-|
-|``\\``|Backslash ``\``|
-|`\"`|Double-quote `"`|
-|`\t`|Tab <kbd>TAB</kbd>|
-|`\n`|New line <kbd>LF</kbd>|
-|`\n`|Carriage return <kbd>CR</kbd>|
 
 
 ## Example
