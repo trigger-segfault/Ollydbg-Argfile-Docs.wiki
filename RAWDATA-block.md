@@ -8,7 +8,7 @@ RAWDATA <name>  [[<body>...]]  END
     BYTES:    [BYTE] <number[ number[ number [...]]]>
     DWORDS:   DWORD  <number[ number[ number [...]]]>
     TEXT:     <"ascii text data">
-    FEATURES: FEATURES <number>  **ONCE:**
+    FEATURES: FEATURES <number>  **ONCE: | OPTIONAL:**
 ```
 
 
