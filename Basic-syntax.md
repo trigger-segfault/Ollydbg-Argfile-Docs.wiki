@@ -32,20 +32,30 @@ CONST 1a   MYCONST_1a   // this evaluates to 26 (0x1a)
                         //  on the other hand, alpha hex characters **CAN** appear
                         //  when a number starts with a digit character.
 CONST 10.  MYCONST_10d  // this evaluates to 10 (0xa), the '.' suffix is a decimal specifier
+```
+
+<!--Nevermind... octal doesn't work
 CONST 010  MYCONST_010  // this evaluates to 8 (0o10), octal is loosely parsed when all digits are 0-7
 CONST 019  MYCONST_019  // this evaluates to 25 (0x19), '0' prefix will not trigger octal with out-of-range chars
-```
+-->
 
 #### Notation specifiers
 
 |Specifier |Type|Example|Usage|
 |:--------:|:-|:-|:-|
 |*none*    |-     |`6a`, `10`|Implicit hexadecimal notation (must start with a digit).|
-|`0`       |Prefix|`010`     |Loose octal notation (only acts as octal if no characters in ranges `8-9` or `a-f` are encountered).|
+|`0`       |Prefix|`0dead`   |Hacky hexadecimal notation (not a *real* specifier, but prepending `0` ensures a number with alpha characters will be parsed correctly *without* changing the value).|
 |`0x`, `0X`|Prefix|`0xbeaf`  |Prefix hexadecimal notation (required for numbers starting with alpha characters).|
 |`h`, `H`  |Suffix|`1ffh`    |Suffix hexadecimal notation (this ***still fails*** to parse numbers starting with alpha characters).
 |`.`       |Suffix|`113.`    |Decimal (base 10) notation (the only way to write out unsigned decimal integers).|
-|`'_'`     |Quoted|`'A'`     |Character notation (evaluates to ASCII character code)
+|`'_'`     |Quoted|`'A'`     |Character notation (evaluates to ASCII character code).|
+
+**Octal:** It seem like octal was intended to be loosely supported when parsing numbers, but the comparison to handle this checks for decimal by `char <= '9'`, rather than `char > '7'`.
+
+**Floats:** The script parser supports floating point numbers (*by using a `.` prefix it seems?*), but there has yet to be a known scenario where an `.arg` file willingly accepts this token type.
+
+
+<!--|`0`       |Prefix|`010`     |Loose octal notation (only acts as octal if no characters in ranges `8-9` or `a-f` are encountered).|-->
 
 
 ### Strings
