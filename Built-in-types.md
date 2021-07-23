@@ -6,6 +6,8 @@ List of all *currently known* built-in types. Many types have special properties
 
 Implicit **Ptr** types are automatically considered a pointer. Appending `*` to these type may be redundant.
 
+The integer types `INT`, `UINT` (as well as most other types) will fill the size of their field. As such, for a `signed short` you would use `WORD INT`, and for an `unsigned long long` you would use `QWORD UINT`.
+
 This table also acts as a list of all types supported by the `TYPE` block (with exception to `PURGE`, whose purpose is not known).
 
 |Size   |Ptr|Type         |Notes|
@@ -40,7 +42,7 @@ This table also acts as a list of all types supported by the `TYPE` block (with 
 |`QWORD`|   |`DOUBLE`     |64-bit IEEE floating point|
 |*any*  |   |`DOUBLE_LO`  ||
 |*any*  |   |`DOUBLE_HI`  ||
-|`TBYTE`|   |`LDOUBLE`    |80-bit IEEE floating|
+|`TBYTE`|   |`LDOUBLE`    |80-bit IEEE floating point|
 |*any*  |   |`LDOUBLE_LO` ||
 |*any*  |   |`LDOUBLE_MI` ||
 |*any*  |   |`LDOUBLE_HI` ||
