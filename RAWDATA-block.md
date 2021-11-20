@@ -1,6 +1,6 @@
 # RAWDATA block
 
-Define raw binary data. `FEATURES` may be similar to what is defined in a PE executable's section flags... but I more research needs to be put in to confirm this.
+Define raw binary data. `FEATURES` may be similar to what is defined in a PE executable's section flags... but more research needs to be put in to confirm this.
 
 ## Usage
 ```cmd
