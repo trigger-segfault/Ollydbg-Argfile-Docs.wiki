@@ -35,7 +35,7 @@ It's possible `PRESERVES` expects its register parameters to be defined on anoth
 ## Example
 ```cmd
 FUNCTION MyModule.MyFunction
-    // parameteres
+    // parameters
     OUT BYTE* lpBuffer
     UINT count
     // return value
